@@ -1,11 +1,5 @@
-const express = require("express");
-const cors = require("cors");
 const cheerio = require("cheerio");
 const axios = require("axios");
-
-const app = express();
-app.use(cors());
-app.use(express.static("public"));
 
 async function run(sku){
   const axiosResponse = await axios.request({
@@ -29,8 +23,12 @@ async function run(sku){
       "User-Agent": "Mozilla/5.0"
     }
   });
-  getTitle(product.data);
-  getSize(axiosResponse.data);
+  const productCard = getTitle(product.data);
+  const size = getSize(axiosResponse.data);
+  return {
+    product: productCard,
+    sizes: size
+  };
 }
 
 function getSize(json){
@@ -45,6 +43,7 @@ function getSize(json){
     };
   });
   sizes.forEach((s) => console.log(s.size + " " + s.level));
+  return sizes;
 }
 
 function getTitle(html){
@@ -55,15 +54,25 @@ function getTitle(html){
   console.log(title);
   console.log(price);
   console.log(image);
+  return {
+    title: title,
+    price: price,
+    image: image
+  };
 }
 
-// Route appelée depuis ta page web
-app.get("/api/product", async (req, res) => {
+// run("IM4002-100").then((result) => console.log(result));
+module.exports = async (req, res) => {
   const sku = req.query.sku;
-  await run(sku);
-  res.json({ status: "ok" }); // réponse temporaire, voir remarque ci-dessous
-});
 
-app.listen(3000, () => {
-  console.log("Serveur lancé sur http://localhost:3000");
-});
+  if (!sku) {
+    return res.status(400).json({ error: "SKU manquant" });
+  }
+
+  try {
+    const data = await run(sku);
+    res.status(200).json(data);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
