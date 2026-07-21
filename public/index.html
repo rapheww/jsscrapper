@@ -1,0 +1,66 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scrappy</title>
+</head>
+<body>
+    <h1>Scrappy</h1>
+    <p>Real time nike stock tracker !</p>
+    <input id="inp" type="text">
+    <button id="enter">Enter</button>
+    <script src="index.js"></script>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Nike Stock Checker</title>
+</head>
+<body>
+  <input id="inp" type="text" placeholder="Entre un SKU (ex: IM4002-100)">
+  <button id="enter">Vérifier</button>
+
+  <div id="result"></div>
+
+  <script>
+    const input = document.getElementById("inp");
+    const button = document.getElementById("enter");
+    const result = document.getElementById("result");
+
+    button.addEventListener("click", async () => {
+      const sku = input.value.trim();
+
+      if (!sku) {
+        result.textContent = "Merci d'entrer un SKU";
+        return;
+      }
+
+      result.textContent = "Chargement...";
+
+      try {
+        const response = await fetch(`/api/product?sku=${sku}`);
+        const data = await response.json();
+
+        if (data.error) {
+          result.textContent = data.error;
+          return;
+        }
+
+        result.innerHTML = `
+          <h2>${data.title}</h2>
+          <p>${data.price}</p>
+          <img src="${data.image}" width="200">
+          <ul>
+            ${data.sizes.map(s => `<li>${s.size} — ${s.level}</li>`).join("")}
+          </ul>
+        `;
+      } catch (error) {
+        result.textContent = "Erreur : " + error.message;
+      }
+    });
+  </script>
+</body>
+</html>
