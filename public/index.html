@@ -1,36 +1,42 @@
-<!-- <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Scrappy</title>
-</head>
-<body>
-    <h1>Scrappy</h1>
-    <p>Real time nike stock tracker !</p>
-    <input id="inp" type="text">
-    <button id="enter">Enter</button>
-    <script src="index.js"></script>
-</body>
-</html> -->
 <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nike Stock Checker</title>
+  <title>Nike Stock Checker | Scrappy</title>
+  <!-- Import d'une police ultra-moderne (Geist ou Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Scrappy</h1>
-  <p>Real time Nike stock tracker</p>
 
-  <div class="search-bar">
-    <input id="inp" type="text" placeholder="Entre un SKU (ex: IM4002-100)">
-    <button id="enter">Vérifier</button>
-  </div>
+  <!-- Arrière-plan style HyperSolutions (Grille + Lueur) -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
 
-  <div id="result"></div>
+  <!-- Conteneur Principal -->
+  <main class="app-container">
+    <header class="header">
+      <div class="badge">Live Tracker v1.0</div>
+      <h1>Scrappy<span>.</span></h1>
+      <p>Real time Nike stock tracker</p>
+    </header>
+
+    <div class="search-bar">
+      <input id="inp" type="text" placeholder="Entre SKU (ex: IM4002-100)" autocomplete="off">
+      <button id="enter">
+        <span>Vérifier</span>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="icon">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- C'est ici que s'afficheront tes cartes de résultats stylisées -->
+    <div id="result"></div>
+  </main>
 
   <script src="index.js"></script>
 </body>

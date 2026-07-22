@@ -1,127 +1,324 @@
+/* --- VARIABLES DE DESIGN (STYLE HYPERSOLUTIONS) --- */
+:root {
+  --bg-color: #030712;          /* Fond sombre profond */
+  --card-bg: rgba(17, 24, 39, 0.7); /* Fond de carte translucide */
+  --border-color: rgba(255, 255, 255, 0.08); /* Lignes de grille et bordures fines */
+  --text-main: #f9fafb;         /* Texte blanc éclatant */
+  --text-muted: #9ca3af;        /* Texte secondaire gris */
+  
+  /* Couleurs d'accents (Dégradé signature Hyper) */
+  --accent-cyan: #06b6d4;       
+  --accent-purple: #a855f7;
+  --accent-neon: #10b981;       /* Vert Nike / Stock pour le bouton */
+  
+  --font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* --- RESET & BASES --- */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  font-family: var(--font-family);
+  -webkit-font-smoothing: antialiased;
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background-color: #ffffff;
-  color: #000000;
+  background-color: var(--bg-color);
+  color: var(--text-main);
   min-height: 100vh;
   display: flex;
-  flex-direction: column;
+  justify-content: center;
   align-items: center;
-  justify-content: flex-start;
-  padding: 40px 20px;
+  overflow-x: hidden;
+  position: relative;
 }
 
-h1 {
-  font-size: 1.8rem;
+/* --- EFFETS D'ARRIÈRE-PLAN (GRID & GLOW) --- */
+/* Grille Tech en fond */
+.bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(to right, var(--border-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-color) 1px, transparent 1px);
+  background-size: 50px 50px;
+  mask-image: radial-gradient(circle at 50% 50%, black, transparent 80%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, black, transparent 80%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Lueur colorée diffuse en arrière-plan */
+.bg-glow {
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 300px;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+  filter: blur(140px);
+  opacity: 0.15;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* --- CONTENEUR DE L'APPLICATION --- */
+.app-container {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 540px;
+  padding: 40px 24px;
+  text-align: center;
+}
+
+/* --- HEADER --- */
+.header {
+  margin-bottom: 40px;
+}
+
+/* Petit badge tech au dessus du titre */
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  padding: 6px 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+  border-radius: 100px;
+  color: var(--accent-cyan);
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  font-size: 48px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
   margin-bottom: 8px;
-  text-align: center;
+  color: var(--text-main);
 }
 
-p {
-  color: #444444;
-  margin-bottom: 24px;
-  text-align: center;
+.header p {
+  font-size: 16px;
+  color: var(--text-muted);
+  font-weight: 400;
 }
 
+/* --- BARRE DE RECHERCHE --- */
 .search-bar {
   display: flex;
-  gap: 8px;
-  width: 100%;
-  max-width: 400px;
-  margin-bottom: 32px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  padding: 8px;
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 
+              inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
 }
 
-input {
+/* Effet lumineux quand on survole la barre */
+.search-bar:focus-within {
+  border-color: rgba(6, 182, 212, 0.4);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 
+              0 0 20px rgba(6, 182, 212, 0.15),
+              inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Input text */
+.search-bar input {
   flex: 1;
-  padding: 12px 14px;
-  border: 2px solid #000000;
-  border-radius: 4px;
-  font-size: 1rem;
-  background-color: #ffffff;
-  color: #000000;
-}
-
-input:focus {
+  background: transparent;
+  border: none;
   outline: none;
-  background-color: #f5f5f5;
+  padding: 12px 16px;
+  color: var(--text-main);
+  font-size: 15px;
+  font-weight: 500;
 }
 
-button {
-  padding: 12px 20px;
-  border: 2px solid #000000;
-  border-radius: 4px;
-  background-color: #000000;
-  color: #ffffff;
-  font-size: 1rem;
+.search-bar input::placeholder {
+  color: rgba(156, 163, 175, 0.6);
+}
+
+/* Bouton stylisé avec flèche */
+.search-bar button {
+  background: var(--text-main);
+  color: var(--bg-color);
+  border: none;
+  padding: 0 24px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
-  transition: opacity 0.15s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
 }
 
-button:hover {
-  opacity: 0.75;
+.search-bar button:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.2);
 }
 
-button:active {
-  opacity: 0.5;
+.search-bar button:active {
+  transform: translateY(0);
 }
 
+/* Icône SVG */
+.search-bar button .icon {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.2s ease;
+}
+
+.search-bar button:hover .icon {
+  transform: translateX(3px);
+}
+
+/* --- ZONE DE RÉSULTATS (Pour quand ton JS injectera du contenu) --- */
 #result {
-  width: 100%;
-  max-width: 500px;
+  margin-top: 32px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Boîte de statut pour le Chargement et les Erreurs simples */
+.status-msg {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+  padding: 16px;
+  border-radius: 12px;
   text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  backdrop-filter: blur(12px);
+  animation: cardAppear 0.3s ease forwards;
 }
 
+.status-msg.error {
+  border-color: rgba(239, 68, 68, 0.3);
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.05);
+}
+
+/* Conteneur global du résultat de la paire */
+#result:has(h2) {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 24px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+  animation: cardAppear 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Titre du produit Nike */
 #result h2 {
-  font-size: 1.4rem;
-  margin-bottom: 8px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--text-main);
+  line-height: 1.3;
 }
 
+/* Prix du produit */
 #result p {
-  font-size: 1.2rem;
-  font-weight: bold;
-  color: #000000;
-  margin-bottom: 16px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--accent-cyan);
+  margin-top: -8px;
 }
 
+/* Image de la paire */
 #result img {
+  width: 100% !important;
+  max-width: 280px;
+  height: auto;
   display: block;
-  margin: 0 auto 24px auto;
-  max-width: 100%;
-  border: 1px solid #000000;
-  border-radius: 4px;
+  margin: 12px auto;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.02);
+  padding: 8px;
 }
 
+/* --- LISTE DES TAILLES (STOCKS) --- */
 #result ul {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: 10px;
-  text-align: left;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
 }
 
+/* Chaque ligne de taille */
 #result li {
-  border: 1px solid #000000;
-  border-radius: 4px;
-  padding: 10px;
-  font-size: 0.9rem;
-  text-align: center;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--text-main);
+  transition: background 0.2s ease;
 }
 
-@media (max-width: 480px) {
-  h1 {
-    font-size: 1.5rem;
-  }
+#result li:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
 
-  .search-bar {
-    flex-direction: column;
-  }
+/* Animation d'apparition */
+@keyframes cardAppear {
+  from { opacity: 0; transform: translateY(15px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
 
-  button {
-    width: 100%;
-  }
+/* --- BADGES DE STOCK DYNAMIQUES --- */
+.stock-badge {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Vert : Stock Élevé / Dispo */
+.stock-badge.high, .stock-badge.available {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+/* Orange : Stock Faible / Moyen */
+.stock-badge.medium, .stock-badge.low {
+  background: rgba(245, 158, 11, 0.15);
+  color: #f59e0b;
+  border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+/* Rouge : Rupture de stock (OOS) */
+.stock-badge.out-of-stock, 
+.stock-badge.sold-out, 
+.stock-badge.none,
+.stock-badge.oos {
+  background: rgba(239, 68, 68, 0.15) !important;
+  color: #ef4444 !important;
+  border: 1px solid rgba(239, 68, 68, 0.2) !important;
 }
